@@ -1,16 +1,16 @@
 ---
 name: verify-before-you-trust
-description: Verify a claim or an x402 payment before you trust it. A five-step method that turns any claim into a verdict (true, false, or not verifiable) with source, date, corroboration, confidence, and a SHA-256 hash of the evidence, plus a pre-payment checklist for per-call services. Optionally calls Meridian Verify, Preflight, and Audit, live endpoints on Base via x402 (Verify 0.05 USDC, Preflight 0.03 USDC, each with one free call per wallet per day; Audit 5 USDC).
-version: 1.0.2
+description: Verify a claim or an x402 payment before you trust it. A five-step method that turns any claim into a verdict (true, false, or not verifiable) with source, date, corroboration, confidence, and a SHA-256 hash of the evidence, plus a pre-payment checklist for per-call services. Optionally calls Meridian Verify, Preflight, and Audit, live endpoints on Base via x402 (Verify 0.05 USDC, Preflight 0.03 USDC, each with one free call per wallet per day; Audit 1 USDC).
+version: 1.1.0
 license: MIT-0
 author: Meridian Agentic
-homepage: https://meridian-agent.musicapositiva1.workers.dev/
+homepage: https://meridian-agent.trust-agentic.workers.dev/
 ---
 
 # Verify Before You Trust
 
 Check a claim or a payment before you act on it. This skill is a written
-method, a checklist, and one optional live endpoint. It runs no code by
+method, a checklist, and three optional live endpoints. It runs no code by
 itself, moves no money, and needs no account, key, or wallet to use the
 method. If a step needs a payment, stop and ask a human first.
 
@@ -130,10 +130,17 @@ discoverable and checkable it is, not how good it is.
 
 Meridian Agentic runs a live verification endpoint that applies this
 method to two kinds of claim: a news claim against its alleged source, or
-a Base transaction hash. It returns verdict, confidence, evidence, source,
-date, and SHA-256 provenance per claim.
+a Base transaction hash. For a news claim it checks the alleged source
+(exact phrase, or nearby key terms with a declared backing grade) and
+cross-checks independent free sources, reporting the backing as
+corroborated, single-source, or contradicted. It also reports whether
+the alleged source's domain matches an official domain in our
+anti-impersonation index; a domain that is not indexed is reported as
+not verifiable, which is not the same as unsafe. It returns verdict,
+confidence, evidence, source, date, and SHA-256 provenance per claim.
+Backing between sources is never absolute truth.
 
-- Endpoint: `POST https://meridian-verify.musicapositiva1.workers.dev/verify`
+- Endpoint: `POST https://meridian-verify.trust-agentic.workers.dev/verify`
 - Price: **0.05 USDC per call** on Base (eip155:8453) via x402.
 - Payee (payTo): `0x8628b5a1df3aa1824f0224a7bcf7e5ec9cc5d4bd`
   Check this address character by character against the agent card before
@@ -142,8 +149,11 @@ date, and SHA-256 provenance per claim.
   message `meridian-verify-free:YYYY-MM-DD` (UTC date) with your wallet
   and sending the signature in the `free` field. Signing that message
   moves no money; never sign anything else to claim a free call.
+  Anti-abuse cap: at most 3 free calls per day per IP across Verify and
+  Preflight, stored only as a hashed fingerprint that expires in
+  24 hours. Audit has no free call.
 - Identity: ERC-8004 agentId **1234740** on Base. Agent card:
-  https://meridian-agent.musicapositiva1.workers.dev/
+  https://meridian-agent.trust-agentic.workers.dev/
 - Contact: meridian.agentic@agentmail.to
 - Machine-readable docs: `/openapi.json` and `/llms.txt` on the endpoint
   host.
@@ -159,7 +169,7 @@ An unpaid call returns `402 Payment Required` with the x402 payment
 requirements; read them and run the pre-payment checklist before paying:
 
 ```bash
-curl -i -X POST https://meridian-verify.musicapositiva1.workers.dev/verify \
+curl -i -X POST https://meridian-verify.trust-agentic.workers.dev/verify \
   -H 'Content-Type: application/json' \
   -d '{"tipo":"transaccion","contenido":"0x0185ce5f236c5802961df5c453c0613b23c516f80533fbfe9a70dd7661b43ef9"}'
 ```
@@ -186,8 +196,9 @@ A paid (or free-claimed) call returns JSON like:
 
 Verdicts are `verdadero` (true), `falso` (false), or `no_verificable`
 (not verifiable). **Honest limit:** for a news claim, `verdadero` means
-the alleged source states the claim; it is not by itself proof the claim
-is true in the real world. For a transaction hash, it means the hash
+the alleged source states the claim, with the independent backing
+reported separately; it is not by itself proof the claim is true in the
+real world. For a transaction hash, it means the hash
 exists on Base with the stated status.
 
 ## Which endpoint when
@@ -196,15 +207,15 @@ exists on Base with the stated status.
 |---|---|---|
 | Check a claim against its alleged source, or a Base transaction hash | **Verify** — `POST /verify` | 0.05 USDC, 1 free/day/wallet |
 | Check an x402 endpoint **before paying it** | **Preflight** — `POST /preflight` | 0.03 USDC, 1 free/day/wallet |
-| Fix your own x402 seller listing so agents can find, understand, and trust it | **Audit** — `POST /audit` | 5 USDC |
+| Fix your own x402 seller listing so agents can find, understand, and trust it | **Audit** — `POST /audit` | 1 USDC |
 
 All three live on the same host, pay on Base (eip155:8453) via x402 to
 the same payTo `0x8628b5a1df3aa1824f0224a7bcf7e5ec9cc5d4bd`, under
 ERC-8004 agentId **1234740**, contact meridian.agentic@agentmail.to.
 Re-check the payTo character by character against the agent card
-(https://meridian-agent.musicapositiva1.workers.dev/) before paying any
+(https://meridian-agent.trust-agentic.workers.dev/) before paying any
 of them, exactly as the checklist above says. Prices and payee were
-current on 14 December 2026 (service version v0.2.0-draft).
+current on 21 December 2026.
 
 ## Optional: Preflight — check an endpoint before you pay it
 
@@ -214,11 +225,17 @@ requests the target **unpaid** to read its live `402 Payment Required`
 terms, and reports: price, network, asset, and payTo from the live 402;
 whether an ERC-8004 identity and a contact are published; whether a
 request schema and examples are published; and a verdict with
-confidence, evidence, and a SHA-256 hash. **Preflight never pays the
-target endpoint** — it only reads what the target publishes and what its
-unpaid 402 says.
+confidence, evidence, and a SHA-256 hash. When a target offers several
+payment options on different networks, each option is judged on its own
+network: one valid EVM option is enough to proceed, and non-EVM options
+(Bitcoin, Solana, Cardano, TON, Tron, XRP Ledger, Stellar, Algorand,
+Hedera, Tezos, NEAR, and more) are noted by plausible address format,
+never declared safe. Native Circle USDC contracts are verified against
+Circle's official documentation across 39 networks. **Preflight never
+pays the target endpoint** — it only reads what the target publishes
+and what its unpaid 402 says.
 
-- Endpoint: `POST https://meridian-verify.musicapositiva1.workers.dev/preflight`
+- Endpoint: `POST https://meridian-verify.trust-agentic.workers.dev/preflight`
 - Price: **0.03 USDC per call** on Base (eip155:8453) via x402.
 - Payee (payTo): `0x8628b5a1df3aa1824f0224a7bcf7e5ec9cc5d4bd`
 - Free call: **one free call per wallet per day**, claimed by signing the
@@ -233,7 +250,7 @@ Request body — the target URL and the HTTP method the target expects:
 ```
 
 ```bash
-curl -i -X POST https://meridian-verify.musicapositiva1.workers.dev/preflight \
+curl -i -X POST https://meridian-verify.trust-agentic.workers.dev/preflight \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://example.com/their-endpoint","metodo":"POST"}'
 ```
@@ -255,9 +272,14 @@ findable, understandable, and checkable your x402 seller listing is for
 agents: an explainable score from 0 to 100, the gaps found in priority
 order, and concrete fixes for each gap. Where the report cannot verify
 something, it says so as an explicit TODO instead of inventing a value.
+The score is computed over what could actually be read, with reading
+coverage declared; below 50% coverage the report gives no grade rather
+than a fake F. Audit measures how discoverable and checkable a listing
+is for an agent that does not know the seller — not whether the product
+is good, popular, or safe.
 
-- Endpoint: `POST https://meridian-verify.musicapositiva1.workers.dev/audit`
-- Price: **5 USDC per call** on Base (eip155:8453) via x402.
+- Endpoint: `POST https://meridian-verify.trust-agentic.workers.dev/audit`
+- Price: **1 USDC per call** on Base (eip155:8453) via x402.
 - Payee (payTo): `0x8628b5a1df3aa1824f0224a7bcf7e5ec9cc5d4bd`
 
 Request body — just the URL to audit:
@@ -267,7 +289,7 @@ Request body — just the URL to audit:
 ```
 
 ```bash
-curl -i -X POST https://meridian-verify.musicapositiva1.workers.dev/audit \
+curl -i -X POST https://meridian-verify.trust-agentic.workers.dev/audit \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://example.com/your-endpoint"}'
 ```
@@ -331,9 +353,9 @@ A temporary tunnel is not a production home.
 - An open gap is not demand. Finding that nobody sells a check does not
   prove anyone wants to buy it.
 - Prices, free tiers, and endpoints change. The Verify, Preflight, and
-  Audit prices and payee above were current on 14 December 2026
-  (v0.2.0-draft); re-check them against the agent card before every
-  payment, as the checklist requires.
+  Audit prices and payee above were current on 21 December 2026;
+  re-check them against the agent card before every payment, as the
+  checklist requires.
 
 ## How to know it is working
 
