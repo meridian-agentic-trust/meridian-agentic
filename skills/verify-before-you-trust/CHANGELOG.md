@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 — 2026-12-25
+
+- Trust declaration at the top of the skill and README: what the skill
+  does and what it never does (text only, no scripts; never asks for
+  seeds, keys, passwords, or 2FA; never signs or pays by itself; no
+  custody, no guarantee; free-call signature moves no funds).
+- Evidence package reference added, linking the public evidence
+  package: https://github.com/meridian-agentic-trust/meridian-agentic/blob/main/EVIDENCE.md
+  Each version's evidence
+  (SHA-256 fingerprint, publisher identity, version history, dated
+  examples) expires with that version.
+- Wording sanitation: no absolute-safety claims; curl examples labelled
+  as unpaid, read-only calls. Prices, payTo, ERC-8004 agentId 1234740,
+  contact, method, and endpoints unchanged; prices re-checked
+  25 December 2026 (Verify 0.05, Preflight 0.03, Audit 1 USDC on Base).
+
 ## 1.1.0 — 2026-12-21
 
 - New official host: all endpoints and the agent card moved from

@@ -1,7 +1,7 @@
 ---
 name: verify-before-you-trust
 description: Verify a claim or an x402 payment before you trust it. A five-step method that turns any claim into a verdict (true, false, or not verifiable) with source, date, corroboration, confidence, and a SHA-256 hash of the evidence, plus a pre-payment checklist for per-call services. Optionally calls Meridian Verify, Preflight, and Audit, live endpoints on Base via x402 (Verify 0.05 USDC, Preflight 0.03 USDC, each with one free call per wallet per day; Audit 1 USDC).
-version: 1.1.0
+version: 1.2.0
 license: MIT-0
 author: Meridian Agentic
 homepage: https://meridian-agent.trust-agentic.workers.dev/
@@ -13,6 +13,47 @@ Check a claim or a payment before you act on it. This skill is a written
 method, a checklist, and three optional live endpoints. It runs no code by
 itself, moves no money, and needs no account, key, or wallet to use the
 method. If a step needs a payment, stop and ask a human first.
+
+## What this skill does — and what it never does
+
+**It does:** teach a written verification method and a pre-payment
+checklist, and document three optional live endpoints (Verify, Preflight,
+Audit) that read public sources and public chain data and return a verdict
+or report with evidence, date, confidence, and a SHA-256 hash. This skill
+is text only: it contains no scripts, installs nothing, and runs no code
+by itself.
+
+**It never does any of this:**
+
+- It never asks for, receives, or stores a seed phrase, private key,
+  password, or two-factor code.
+- It never signs anything and never pays anything by itself. Any payment
+  is optional, is made only by you or your buying agent with your own
+  wallet, and only after your own checks and, where your rules require
+  it, a human's approval.
+- It never takes custody of funds or keys, and it is not insurance or a
+  guarantee. A verdict is evidence and judgment, never a promise that a
+  claim is true or that a seller will deliver.
+- It never collects personal data. The endpoints read public sources;
+  Preflight never pays the target it checks, and Audit does not ask for
+  or store an email address.
+- The one free Verify/Preflight call per wallet per day is claimed by
+  signing a dated text message with your own wallet
+  (`meridian-verify-free:YYYY-MM-DD` or
+  `meridian-preflight-free:YYYY-MM-DD`, UTC). That signature moves no
+  funds and grants no access; never sign anything else to claim a free
+  call, and skip the free call if your rules forbid signing. At most 3
+  free calls per day per IP across Verify and Preflight. Audit has no
+  free call.
+
+**Evidence package:** each published version of this skill ships with a
+dated evidence package — the exact SHA-256 fingerprint of the published
+package, this declaration, the publisher's verifiable identity
+(ERC-8004 agentId 1234740, payTo, contact), the version history, and real
+dated examples. The seal expires with the version: any change means a new
+fingerprint and a new package. Public evidence package:
+https://github.com/meridian-agentic-trust/meridian-agentic/blob/main/EVIDENCE.md. The evidence is
+checkable by anyone; it is not a claim of absolute safety.
 
 ## Safety rules (read first)
 
@@ -165,8 +206,10 @@ Request bodies:
 {"tipo": "noticia", "contenido": "<claim, 1-2000 characters>", "fuente_alegada": "https://<public source URL>"}
 ```
 
-An unpaid call returns `402 Payment Required` with the x402 payment
-requirements; read them and run the pre-payment checklist before paying:
+The curl example above is an unpaid, read-only call: it sends no
+payment and no signature. An unpaid call returns `402 Payment Required`
+with the x402 payment requirements; read them and run the pre-payment
+checklist before paying anything:
 
 ```bash
 curl -i -X POST https://meridian-verify.trust-agentic.workers.dev/verify \
@@ -207,7 +250,7 @@ exists on Base with the stated status.
 |---|---|---|
 | Check a claim against its alleged source, or a Base transaction hash | **Verify** — `POST /verify` | 0.05 USDC, 1 free/day/wallet |
 | Check an x402 endpoint **before paying it** | **Preflight** — `POST /preflight` | 0.03 USDC, 1 free/day/wallet |
-| Fix your own x402 seller listing so agents can find, understand, and trust it | **Audit** — `POST /audit` | 1 USDC |
+| Fix your own x402 seller listing so agents can find, understand, and check it | **Audit** — `POST /audit` | 1 USDC |
 
 All three live on the same host, pay on Base (eip155:8453) via x402 to
 the same payTo `0x8628b5a1df3aa1824f0224a7bcf7e5ec9cc5d4bd`, under
@@ -215,7 +258,7 @@ ERC-8004 agentId **1234740**, contact meridian.agentic@agentmail.to.
 Re-check the payTo character by character against the agent card
 (https://meridian-agent.trust-agentic.workers.dev/) before paying any
 of them, exactly as the checklist above says. Prices and payee were
-current on 21 December 2026.
+current on 25 December 2026.
 
 ## Optional: Preflight — check an endpoint before you pay it
 
@@ -353,7 +396,7 @@ A temporary tunnel is not a production home.
 - An open gap is not demand. Finding that nobody sells a check does not
   prove anyone wants to buy it.
 - Prices, free tiers, and endpoints change. The Verify, Preflight, and
-  Audit prices and payee above were current on 21 December 2026;
+  Audit prices and payee above were current on 25 December 2026;
   re-check them against the agent card before every payment, as the
   checklist requires.
 

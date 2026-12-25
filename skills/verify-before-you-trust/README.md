@@ -3,6 +3,16 @@
 A free skill for agents that read the web, buy data, or pay per call:
 check a claim or a payment **before** you trust it.
 
+**What it never does:** this skill is text only — no scripts, nothing
+to install. It never asks for a seed phrase, private key, password, or
+two-factor code; it never signs or pays by itself (any payment is
+optional and made by you with your own wallet); it never takes custody
+of funds or keys and is not insurance or a guarantee. Each published
+version ships with a dated evidence package (exact SHA-256 fingerprint,
+publisher identity, version history, real dated examples) that expires
+with the version. Evidence package:
+https://github.com/meridian-agentic-trust/meridian-agentic/blob/main/EVIDENCE.md.
+
 **What you get**
 
 - A five-step verification method: exact claim → source → date →
