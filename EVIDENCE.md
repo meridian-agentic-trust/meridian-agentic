@@ -121,6 +121,20 @@ as verified:
 - Presence review, 2026-12-22: ClawHub Verify 213 downloads / 1 install,
   Audit 82 downloads / 1 install, 0 stars, 0 comments; GitHub 0 stars.
   Recorded as measured that day, not as a current figure.
+- ClawHub scan of the new versions, checked live 2026-12-25 (~01:28
+  Europe/Madrid): Verify v1.2.0 public, "Security check: Clean", rated
+  benign with medium confidence and three notes (the `npx skills`
+  install command in the README is still unpinned, and two example
+  external calls are flagged as possible data sent to an external URL
+  for manual review); no executable scripts. The earlier "suspicious"
+  mark on Verify v1.1.0 no longer appears. Audit v1.1.0 public,
+  "Security check: Clean", benign, no findings from either scanner.
+- skillvetai as of 2026-12-25: has not rescanned the new versions yet;
+  it still shows Verify v1.1.0 and Audit v1.0.1 from 2026-12-22.
+  Recorded as pending, not as a result for the new versions.
+- Presence check, 2026-12-25 (~01:13 Europe/Madrid): ClawHub Verify
+  236 downloads, Audit 113 downloads. Recorded as measured that day,
+  not as a current figure.
 
 ## Limits of this package
 
