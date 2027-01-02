@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.1 — 2026-12-25
+
+- Install command in the README now pins the installer CLI to an exact
+  version (`npx skills@1.12.2 ...`) instead of running whatever is
+  latest, and tells the reader to check the installed version and
+  SHA-256 fingerprint against the evidence package. This addresses a
+  note from ClawHub's security scan of 1.2.0.
+- Privacy notice added to SKILL.md and README: the optional live
+  endpoints receive the claim text and alleged source URL (Verify),
+  the target URL (Preflight), or the listing URL (Audit); never send
+  personal data or secrets in a claim; the dated free-call signature
+  moves no funds. This addresses the other scan note on 1.2.0.
+- Method, endpoints, declaration, and prices unchanged; prices
+  re-checked 25 December 2026 (Verify 0.05, Preflight 0.03,
+  Audit 1 USDC on Base).
+
 ## 1.2.0 — 2026-12-25
 
 - Trust declaration at the top of the skill and README: what the skill

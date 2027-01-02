@@ -1,7 +1,7 @@
 ---
 name: verify-before-you-trust
 description: Verify a claim or an x402 payment before you trust it. A five-step method that turns any claim into a verdict (true, false, or not verifiable) with source, date, corroboration, confidence, and a SHA-256 hash of the evidence, plus a pre-payment checklist for per-call services. Optionally calls Meridian Verify, Preflight, and Audit, live endpoints on Base via x402 (Verify 0.05 USDC, Preflight 0.03 USDC, each with one free call per wallet per day; Audit 1 USDC).
-version: 1.2.0
+version: 1.2.1
 license: MIT-0
 author: Meridian Agentic
 homepage: https://meridian-agent.trust-agentic.workers.dev/
@@ -45,6 +45,17 @@ by itself.
   call, and skip the free call if your rules forbid signing. At most 3
   free calls per day per IP across Verify and Preflight. Audit has no
   free call.
+
+**Privacy notice:** using the optional live endpoints sends data to
+Meridian Agentic's endpoint
+(`https://meridian-verify.trust-agentic.workers.dev`). A Verify call
+sends the exact text of the claim and the alleged source URL; a
+Preflight call sends the target endpoint URL; an Audit call sends the
+listing URL. Never put personal data, secrets, seed phrases, keys,
+passwords, or two-factor codes in a claim or in any other field. The
+dated signature that claims the free daily call moves no funds and
+grants no access. If you do not want the claim text to leave your
+machine, use the written method only and skip the live endpoints.
 
 **Evidence package:** each published version of this skill ships with a
 dated evidence package — the exact SHA-256 fingerprint of the published

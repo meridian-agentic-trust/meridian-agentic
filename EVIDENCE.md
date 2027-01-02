@@ -45,14 +45,14 @@ The fingerprints below are exact for the final packages as published.
 
 | Skill | Version | ZIP | Bytes | SHA-256 |
 |---|---|---|---|---|
-| Verify Before You Trust | 1.2.0 | verify-before-you-trust-clawhub-v1.2.0.zip | 12,870 | 38b79c851f84fc03ee29ce71b2babafc5fa2360eb777717932811e0ce2a4c112 |
+| Verify Before You Trust | 1.2.1 | verify-before-you-trust-clawhub-v1.2.1.zip | 13,729 | b8e10e34a6fa1f20bda67e74ec7e7fb66764f79aef32cd2f72003a6b5d5128ff |
 | x402 Seller Trust Audit | 1.1.0 | x402-seller-trust-audit-clawhub-v1.1.0.zip | 6,611 | 0c2d80e8f7507bdedae956a1152764a10390c48840c2000d1eddfe043fefc8eb |
 
 Per-file SHA-256 of the final packages:
 
-- verify-before-you-trust/SKILL.md `855789fcec1c9b15096a55235d1e6f2ed807dfc3c69a5dd67cd810b8d1a8cebd`
-- verify-before-you-trust/README.md `c63d510fb74fe84e1d7fd2887cb4134b33e816b898070e245fe6ac518510a9c6`
-- verify-before-you-trust/CHANGELOG.md `f66e15c679a5586890d5eca0bb3ce4b5d086142631309e4fb2e3820936725ce0`
+- verify-before-you-trust/SKILL.md `44fe287e65dfe366e007386b8539fc259719791cabe8c301adbdbb16d53e8c65`
+- verify-before-you-trust/README.md `457bb09f27b7bdc9fe71897a8d4a109b440cc363e29a3f5f06720adf5b1d7fae`
+- verify-before-you-trust/CHANGELOG.md `eaeff4ffd2814cf9ec15849ea4eb7bfc0de737d7f5098bdc61c854b21007debf`
 - verify-before-you-trust/LICENSE `58f2d361c913b94b86b1f3e08018556bc42076adc68f4e88f165426297e3ea36`
 - x402-seller-trust-audit/SKILL.md `00e06bf86a22bd940f6fff46f4b6d21746e521dff5c94e1f9c83bcd5450ff0ff`
 - x402-seller-trust-audit/README.md `07b0968d704d54b9d3416eaf5b603077457e1049721a6a7df1cdb5cd93a92839`
@@ -63,6 +63,7 @@ Previously published packages (for the version history):
 
 | Skill | Version | Published | ZIP bytes | SHA-256 |
 |---|---|---|---|---|
+| Verify Before You Trust | 1.2.0 | 2026-12-25 | 12,870 | 38b79c851f84fc03ee29ce71b2babafc5fa2360eb777717932811e0ce2a4c112 |
 | Verify Before You Trust | 1.1.0 | 2026-12-21 | 11,610 | 52edffbe490d83a642324aa37ebcbe3610929f9bed43954f9a3dc8aaf64b9f6b |
 | x402 Seller Trust Audit | 1.0.1 | 2026-12-22 | 4,852 | b0ff1338e2347253c9f9b4f18210dd8695e4293c5e02bda1825923626ed43e0c |
 
@@ -72,7 +73,12 @@ Previously published packages (for the version history):
   1.0.2 (2026-12-15) → 1.1.0 (2026-12-21, trust-agentic host, Audit 1 USDC)
   → 1.2.0 (2026-12-25: does/never-does declaration at the top,
   evidence package reference, wording sanitation; method, prices, payTo,
-  identity, contact unchanged).
+  identity, contact unchanged) → 1.2.1 (2026-12-25: installer command
+  pinned to an exact version, `npx skills@1.12.2`, with a version and
+  SHA-256 check against this evidence package, and a privacy notice for
+  the optional live endpoints in SKILL.md and README, addressing the two
+  notes from ClawHub's scan of 1.2.0; method, prices, payTo, identity,
+  contact unchanged).
 - x402 Seller Trust Audit: 1.0.0 (2026-12-22) → 1.0.1 (2026-12-22,
   free-call signature disclosure) → 1.1.0 (2026-12-25:
   does/never-does declaration at the top, evidence package reference,
@@ -129,9 +135,20 @@ as verified:
   for manual review); no executable scripts. The earlier "suspicious"
   mark on Verify v1.1.0 no longer appears. Audit v1.1.0 public,
   "Security check: Clean", benign, no findings from either scanner.
-- skillvetai as of 2026-12-25: has not rescanned the new versions yet;
-  it still shows Verify v1.1.0 and Audit v1.0.1 from 2026-12-22.
-  Recorded as pending, not as a result for the new versions.
+- ClawHub scan of Verify v1.2.1, checked live 2026-12-25
+  (~10:51 Europe/Madrid; the audit page itself is dated
+  2026-12-25 09:43 UTC, version 1.2.1): public as the latest version,
+  "Security check: Clean", outcome Pass, rated benign with medium
+  confidence and two notes, both flagging example external calls
+  (curl) as possible data sent to an external URL for manual review.
+  The unpinned-`npx` note from the 1.2.0 scan no longer appears.
+- skillvetai as of 2026-12-25 (checked live ~10:50-10:52
+  Europe/Madrid): has not rescanned the new versions yet; it still
+  shows Verify v1.1.0 (checked 2026-12-22, no findings of its own, with
+  the old external ClawHub "suspicious" mark for that release) and
+  Audit v1.0.1 (checked 2026-12-22, no findings, external ClawHub
+  result clean for that release). Recorded as pending, not as a
+  result for the new versions.
 - Presence check, 2026-12-25 (~01:13 Europe/Madrid): ClawHub Verify
   236 downloads, Audit 113 downloads. Recorded as measured that day,
   not as a current figure.

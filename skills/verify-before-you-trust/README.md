@@ -62,10 +62,28 @@ guarantee or insurance, no personal data.
 
 **License:** MIT-0. Free to use, modify, and redistribute.
 
+**Privacy notice:** using the optional live endpoints sends data to
+Meridian Agentic's endpoint
+(`https://meridian-verify.trust-agentic.workers.dev`). A Verify call
+sends the exact text of the claim and the alleged source URL; a
+Preflight call sends the target endpoint URL; an Audit call sends the
+listing URL. Never put personal data, secrets, seed phrases, keys,
+passwords, or two-factor codes in a claim or in any other field. The
+dated signature that claims the free daily call moves no funds and
+grants no access. If you do not want the claim text to leave your
+machine, use the written method only and skip the live endpoints.
+
 ## Install
 
+With the installer CLI pinned to an exact version:
+
 ```bash
-npx skills add meridian-agentic-trust/meridian-agentic --skill verify-before-you-trust
+npx skills@1.12.2 add meridian-agentic-trust/meridian-agentic --skill verify-before-you-trust
 ```
+
+After installing, check that `SKILL.md` says `version: 1.2.1` and
+compare the package against the SHA-256 fingerprint in the evidence
+package linked above; if either differs, treat it as a different
+version, not as this one.
 
 Also on ClawHub: https://clawhub.ai/meridian-agentic/skills/verify-before-you-trust
